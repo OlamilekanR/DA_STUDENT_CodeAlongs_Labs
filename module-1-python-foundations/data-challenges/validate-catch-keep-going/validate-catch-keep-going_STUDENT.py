@@ -119,24 +119,19 @@ def check_days_open(value):
     
 
 
-# TODO: assign `total_days`, `counted` and `skipped` to 0
 total_days = 0
 counted = 0 
 skipped = 0
-# TODO: loop over `rows`; unpack validate_request(row) into ok, reason
 for rows in rows:
     ok, reason = validate_request(row)
-# TODO: if ok, unpack check_days_open() of the fourth field into ok, reason
 if ok:
     fields = row.split(",")
     days_open_ok, days_reason = check_days_open(fields[3])
         
-# TODO: if still ok, add the days to `total_days` and 1 to `counted`
 
     if days_open_ok:
         total_days += int(fields[3])
         counted += 1
-# TODO: else add 1 to `skipped`; print the ID, "SKIPPED -" and `reason`
     else: 
         skipped+= 1
         print(fields[0], "SKIPPED -", days_reason)

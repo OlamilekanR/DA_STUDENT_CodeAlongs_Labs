@@ -1,16 +1,28 @@
 #!/usr/bin/env python3
 """Day 19 code-along: Final Practice Gauntlet. Run: python3 <file>"""
-
+from dataclasses import dataclass
 # ===== 1. A Tool Class =====
 # Write a Tool class with a name, a count, and is_low().
 print('----- 1. A Tool Class -----')
 # TODO: define a Tool class with a one-line docstring
+@dataclass
+class Tool:
+    name: str
+    count: int
+    is_low: bool
+""" The tool class is going to contain a name, count and a check during times the tools is low based on a conditional if statement."""
 # TODO: __init__(self, name, count) stores both as attributes
+
 # TODO: is_low(self) returns True when count is 1 or less
+def is_low(self): 
+    count = 0
+    if count < 1:
+        return True
 # TODO: __repr__(self) returns Tool('drill', 1) style text
 
-
-# TODO: make drill = Tool("drill", 1) and saw = Tool("saw", 4)
+def __repr__(self):
+ drill = Tool("drill", 1) 
+ saw = Tool("saw", 4)
 # TODO: print drill, then drill.is_low() and saw.is_low()
 
 # PREDICT before you run: With no __str__, what does print(drill) show?
