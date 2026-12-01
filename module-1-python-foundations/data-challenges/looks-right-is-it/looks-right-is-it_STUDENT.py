@@ -10,12 +10,7 @@ with open(DATA_FILE) as f:
 # ===== Day 1 =====
 
 # Step 1: Follow the TypeError in `weekly_hours()` Back to Its Cause
-# TODO: run the file as given and read the traceback from the bottom up
-# TODO: add print(repr(hours)) as the first line of add_hours(); run again
-# TODO: find that printed value in the CSV
-# TODO: fix the line that reads the wrong column to read the hours column
-# TODO: wrap that value in int() so add_hours() adds a number
-# TODO: delete the print(repr(hours)) line once Rosa's total is right
+
 def add_hours(total, hours):
     return total + hours
 
@@ -25,35 +20,34 @@ def weekly_hours(lines, emp_id):
     for row in lines[1:]:
         parts = row.split(",")
         if parts[0] == emp_id:
-            total = add_hours(total, parts[2])
+            total = add_hours(total, int(parts[3]))
     return total
 
 
 print("Rosa Alvarez, weekly hours:", weekly_hours(lines, "E101"))
 
 # Step 1, answer 1:
-#
+# TypeError: total is an int, hours was a string. int + str don't add.
 # Step 1, answer 2:
-#
+# parts[2] is the day column, not hours. Hours is parts[3].
 # Step 1, answer 3:
-#
+# The fix is parts[3] wrapped in int(), so add_hours gets a number.
 
 
 # Step 2: Trace the ZeroDivisionError Back to the Hand-Typed Staff List
-# TODO: run the file as given; note the last ID that printed
-# TODO: compare every ID in `staff` with the IDs in the CSV
-# TODO: replace the hand-typed `staff` list with an empty list
-# TODO: loop over lines[1:]; append each row's employee ID to `staff` once
-# TODO: print "employees in the file:" and len(staff)
+
 def days_worked(lines, emp_id):
     days = 0
     for row in lines[1:]:
         if row.split(",")[0] == emp_id:
             days = days + 1
     return days
-
-
-staff = ["E101", "E102", "E103", "E106", "E105"]
+staff = []
+for row in lines[1:]:
+    emp_id = row.split(",")[0]
+    if emp_id not in staff:
+        staff.append(emp_id)
+print("employees in the file:", len(staff))
 for emp_id in staff:
     hours = weekly_hours(lines, emp_id)
     days = days_worked(lines, emp_id)
@@ -61,20 +55,18 @@ for emp_id in staff:
           "| average per day:", hours / days)
 
 # Step 2, answer 1:
-#
+# It crashed on E106. E103 was the last one that printed.
 # Step 2, answer 2:
-#
+# E106 ain't in the CSV, so days_worked gives 0, and hours / 0 is ZeroDivisionError.
 # Step 2, answer 3:
-#
+# Don't hand-type the list. Build it from the file, one of each ID, and E104 shows up and E106 drops out.
+
 
 
 # ===== Day 2 =====
 
 # Step 3: Find Why Four of the Five Weekly Hour Totals Are Wrong
-# TODO: add up Rosa's (E101) and Mei's (E103) hours by hand first
-# TODO: print("starting", emp, "total is", total) first in the outer loop
-# TODO: move the line that sets `total` inside the outer loop
-# TODO: delete the "starting" print once all five totals are right
+
 records = []
 for row in lines[1:]:
     emp_id, name, day, hours, rate = row.split(",")
@@ -86,8 +78,9 @@ for r in records:
     if r["id"] not in employee_ids:
         employee_ids.append(r["id"])
 
-total = 0
+
 for emp in employee_ids:
+    total = 0
     name = ""
     for r in records:
         if r["id"] == emp:
@@ -96,20 +89,20 @@ for emp in employee_ids:
     print(emp, name, "| weekly hours:", total)
 
 # Step 3, answer 1:
-#
+# total was set to 0 once, outside the loop, so every employee after the first kept the last person's hours added on.
 # Step 3, answer 2:
-#
+# Move total = 0 inside the outer loop, so it resets for each employee.
 # Step 3, answer 3:
-#
+# Only the first total was right. The other four were running totals, not weekly totals.
+
+
 
 
 # Step 4: Fix Two Overtime Bugs That Overpay the Firm by $1,810 a Week
-# TODO: work out Rosa's, Darnell's and Mei's pay by hand first
-# TODO: fix weekly_pay() so it follows the handbook rule word for word
-# TODO: fix the other line that compares `total` against 40 the same way
+
 def weekly_pay(hours, rate):
-    if hours >= 40:
-        return hours * rate * 1.5
+    if hours > 40:
+        return 40 * rate + (hours - 40) * rate * 1.5
     return hours * rate
 
 
@@ -134,8 +127,9 @@ print("employees owed overtime:", owed_overtime)
 print(f"TOTAL PAYROLL: ${payroll:,.2f}")
 
 # Step 4, answer 1:
-#
+# Old code paid 1.5x on ALL hours once you hit 40. Handbook is 1.5x only on the hours OVER 40, first 40 at straight rate.
 # Step 4, answer 2:
-#
+# >= 40 counts 40 exactly as overtime. It has to be > 40, in weekly_pay and in the owed_overtime count.
 # Step 4, answer 3:
-#
+# At exactly 40 hours, pay is 40 * rate, no overtime. Over 40, pay is 40 * rate + (hours - 40) * rate * 1.5.
+

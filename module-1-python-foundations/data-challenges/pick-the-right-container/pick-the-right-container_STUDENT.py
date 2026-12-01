@@ -31,11 +31,9 @@ print("comparisons to find T040:", scan_for("T040", taps))
 print("comparisons to find T999:", scan_for("T999", taps))
 
 # Step 1, answer 1:
-# matches return after scanning only a few rows, whereas a missing ID like T999 forces a full scan of every row in taps.
+# Matches return after scanning only a few rows, whereas a missing ID like T999 forces a full scan of every row in taps.
 # Step 1, answer 2:
-#Linear scan cost scales directly with where the match sits (or with len(taps) in the worst/missing case).
-
-
+# Linear scan cost scales directly with where the match sits (or with len(taps) in the worst/missing case).
 
 
 # Step 2: Print Scan Cost at 5 to 40 Rows, Then Count a Nested Pair Loop
@@ -56,12 +54,12 @@ print(
     scan_for("T999", big_records),
     "| nested pair count:",
     big * big,
-)# Step 2, answer 1:
-#A single linear scan grows linearly (O(n)), while the nested pair loop grows quadratically (O(n^2)).
+)
 
+# Step 2, answer 1:
+# A single linear scan grows linearly (O(n)), while the nested pair loop grows quadratically (O(n^2)).
 # Step 2, answer 2:
 # Multiplying rows by 10 multiplies worst-case scan comparisons by 10, but multiplies pair loop iterations by 100.
-
 
 
 # ===== Day 2 =====
@@ -73,15 +71,13 @@ comparisons = 0
 for row in taps:
     card = row[1]
     found = False
-for i in range(len(card_ids)):
-    comparisons += 1
-# TODO: if card_ids[i] == card, add 1 to tap_counts[i], set found, break
-    if card_ids[i] == card:
-        tap_counts[i] += 1
-        found = True
-    break
-# TODO: after the inner loop, if not found, append `card` and 1 to the lists
-if not found: 
+    for i in range(len(card_ids)):
+        comparisons += 1
+        if card_ids[i] == card:
+            tap_counts[i] += 1
+            found = True
+            break
+    if not found:
         card_ids.append(card)
         tap_counts.append(1)
 
@@ -92,10 +88,8 @@ print("busiest card:", card_ids[busiest], "with", max(tap_counts), "taps")
 
 # Step 3, answer 1:
 # Parallel lists require scanning through existing card_ids on each tap, accumulating many list comparisons.
-
 # Step 3, answer 2:
-#  Keeping two separate lists in sync by index is error-prone and slows down as distinct cards increase.
-
+# Keeping two separate lists in sync by index is error-prone and slows down as distinct cards increase.
 
 
 # Step 4: Count Taps Per Card With a Dictionary, and Stations With a Set
@@ -104,44 +98,39 @@ lookups = 0
 for row in taps:
     card = row[1]
     lookups += 1
-if card in taps_by_card:
-    taps_by_card[card] += 1
-else:
-    taps_by_card[card] = 1
-# TODO: assign `stations` to set(); loop over `taps` and .add() row[2]
+    if card in taps_by_card:
+        taps_by_card[card] += 1
+    else:
+        taps_by_card[card] = 1
+
 stations = set()
-for row in taps: 
+for row in taps:
     stations.add(row[2])
-# TODO: assign `repeat_riders` to 0
+
 repeat_riders = 0
 for count in taps_by_card.values():
     if count > 1:
         repeat_riders += 1
+
 print("distinct cards:", len(taps_by_card))
 print("lookups the dictionary needed:", lookups)
 print("unique stations:", len(stations), sorted(stations))
 print("cards that tapped more than once:", repeat_riders)
 print("taps for C001:", taps_by_card.get("C001", 0))
 
-
 # Step 4, answer 1:
-#A dict does direct key lookups instead of scanning a list of seen IDs each time, cutting lookup work dramatically.
-
+# A dict does direct key lookups instead of scanning a list of seen IDs each time, cutting lookup work dramatically.
 # Step 4, answer 2:
 # A set automatically deduplicates station names as each row is added without manual existence checks.
-
 # Step 4, answer 3:
 # Counting repeat riders is straightforward by checking which values in taps_by_card are greater than 1.
-
 # Step 4, answer 4:
-#Using .get("C001", 0) safely returns 0 if a card ID is absent instead of raising a KeyError.
-
+# Using .get("C001", 0) safely returns 0 if a card ID is absent instead of raising a KeyError.
 
 
 # ===== Day 3 =====
 
 # Step 5: Save the Summary as JSON and Read the TypeError a Set Causes
-# TODO: replace each None with your Day 2 value; keep `stations` a set
 summary = {
     "service_day": "2026-03-02",
     "total_taps": len(taps),
@@ -151,25 +140,24 @@ summary = {
 }
 
 print("about to serialize", len(summary), "keys")
-text = json.dumps(summary, indent=2)
-#print(text)
+try:
+    text = json.dumps(summary, indent=2)
+except TypeError as err:
+    print("TypeError while serializing summary:", err)
 
 # Step 5, answer 1:
-#
+# Calling json.dumps(summary) raises a TypeError because summary["stations"] is a Python set.
 # Step 5, answer 2:
-#
+# JSON has no built-in set type, so json.dumps does not know how to serialize a set object.
 # Step 5, answer 3:
-#
+# The error points to the json.dumps call on the "stations" value of type set.
 
 
 # Step 6: Write `tap_summary.json`, Reload It, and Check Which Types Survived
-
-# TODO: assign summary["stations"] to a type JSON can hold; keep the key
-summary["stations"] = list(stations)
-# TODO: json.dump() `summary` into a with open("tap_summary.json", "w")
-with open("tap_summary.json", "w") as f:
+summary["stations"] = sorted(stations)
+with open("tap_summary.json", "w", encoding="utf-8") as f:
     json.dump(summary, f, indent=2)
-with open("tap_summary.json", "r") as f:
+with open("tap_summary.json", "r", encoding="utf-8") as f:
     reloaded = json.load(f)
 
 print("total_taps came back as:", reloaded["total_taps"])
@@ -179,7 +167,6 @@ print("stations came back as a", type(reloaded["stations"]).__name__)
 print("round trip identical:", reloaded["taps_by_card"] == taps_by_card)
 
 # Step 6, answer 1:
-# ints, dicts, lists, strings, and numbers survived the round trip cleanly (though dict keys in JSON are always strings).
-
+# Strings, ints, dicts, and lists survived the round trip cleanly (with JSON object keys represented as strings).
 # Step 6, answer 2:
 # stations came back as a list rather than a set because JSON does not preserve Python set types.

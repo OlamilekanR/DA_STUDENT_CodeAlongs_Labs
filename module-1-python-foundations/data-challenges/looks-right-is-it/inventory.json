@@ -1,0 +1,201 @@
+{
+  "exported_at": "2026-12-01T13:39:18",
+  "items": [
+    {
+      "name": "all-purpose flour",
+      "quantity": 1,
+      "category": "dry goods",
+      "threshold": 10,
+      "low": true
+    },
+    {
+      "name": "black pepper",
+      "quantity": 83,
+      "category": "dry goods",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "carrots",
+      "quantity": 29,
+      "category": "produce",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "celery",
+      "quantity": 100,
+      "category": "produce",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "cheddar cheese",
+      "quantity": 122,
+      "category": "dairy",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "chicken breast",
+      "quantity": 40,
+      "category": "protein",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "dried oregano",
+      "quantity": 48,
+      "category": "dry goods",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "eggs",
+      "quantity": 35,
+      "category": "dairy",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "fresh basil",
+      "quantity": 87,
+      "category": "produce",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "garlic cloves",
+      "quantity": 77,
+      "category": "produce",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "ground beef",
+      "quantity": 38,
+      "category": "protein",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "heavy cream",
+      "quantity": 55,
+      "category": "dairy",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "jasmine rice",
+      "quantity": 56,
+      "category": "dry goods",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "kosher salt",
+      "quantity": 85,
+      "category": "dry goods",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "lemons",
+      "quantity": 63,
+      "category": "produce",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "olive oil",
+      "quantity": 35,
+      "category": "dry goods",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "parmesan cheese",
+      "quantity": 111,
+      "category": "dairy",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "red bell peppers",
+      "quantity": 40,
+      "category": "produce",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "roma tomatoes",
+      "quantity": 35,
+      "category": "produce",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "romaine lettuce",
+      "quantity": 32,
+      "category": "produce",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "russet potatoes",
+      "quantity": 50,
+      "category": "produce",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "salmon fillets",
+      "quantity": 68,
+      "category": "protein",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "shrimp",
+      "quantity": 5,
+      "category": "protein",
+      "threshold": 10,
+      "low": true
+    },
+    {
+      "name": "soy sauce",
+      "quantity": 47,
+      "category": "dry goods",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "unsalted butter",
+      "quantity": 0,
+      "category": "dairy",
+      "threshold": 10,
+      "low": true
+    },
+    {
+      "name": "white vinegar",
+      "quantity": 74,
+      "category": "dry goods",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "whole milk",
+      "quantity": 87,
+      "category": "dairy",
+      "threshold": 10,
+      "low": false
+    },
+    {
+      "name": "yellow onions",
+      "quantity": 61,
+      "category": "produce",
+      "threshold": 10,
+      "low": false
+    }
+  ]
+}

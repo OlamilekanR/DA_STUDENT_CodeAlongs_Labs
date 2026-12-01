@@ -87,14 +87,15 @@ print(find_by_name_linear(large_batch, lookup_name) is lookup.get(lookup_name))
 # ===== Step 3: Put a Stopwatch on Both Searches at All Three Sizes and Record the Numbers =====
 # Predict the pattern before running: which column should grow as size
 # grows, and which should stay roughly flat?
+# linear_time should grow with input size because it is O(n), while dict_time should stay roughly flat because dictionary lookup is average-case O(1).
+
+
 
 import time  # Python's built-in module; time.perf_counter() is new
 
-# TODO: predict first: which time grows with size? Write it here:
 # Prediction:
 # linear_time should grow with input size because it is O(n), while dict_time should stay roughly flat because dictionary lookup is average-case O(1).
-s
-# TODO: make a list of (size, batch) pairs for your three batches
+
 pairs = [
     (len(small_batch), small_batch),
     (len(medium_batch), medium_batch),
@@ -102,15 +103,45 @@ pairs = [
 ]
 
 # TODO: loop over that list: for size, batch in pairs:
+for size, batch in pairs:
+    target = f"Tool{size - 1}"  # last tool, worst case for linear
+    lookup_for_batch = build_lookup(batch)
 
-print(size, linear_time, dict_time)
-# TODO: search for "NotThere" on purpose: a missing name is the worst case
-# TODO: 1.5e-06 in your output means 0.0000015 seconds
+    start = time.perf_counter()
+    found_linear = find_by_name_linear(batch, target)
+    linear_time = time.perf_counter() - start
 
+    start = time.perf_counter()
+    found_dict = lookup_for_batch.get(target)
+    dict_time = time.perf_counter() - start
+
+    print(size, linear_time, dict_time)
+    print("  agree:", found_linear is found_dict)
+
+
+ #earch for "NotThere" on purpose: a missing name is the worst case
+# 10 6.25033862888813e-07 3.3300602808594704e-07
+ # agree: True
+#1000 1.0666029993444681e-05 6.249756552278996e-07
+  #agree: True
+#100000 0.0006845410098321736 3.7497375160455704e-07
+
+
+
+# Missing name: worst case for both, linear has to check everything
+    start = time.perf_counter()
+    find_by_name_linear(batch, "NotThere")
+    linear_miss = time.perf_counter() - start
+
+    start = time.perf_counter()
+    lookup_for_batch.get("NotThere")
+    dict_miss = time.perf_counter() - start
+
+    print(size, "miss:", linear_miss, dict_miss)
 # ===== Step 4: Answer Your Manager's Question in One Sentence, in Big-O Terms =====
 
 # Your answer:
-#
+# Linear scan is O(n) so it gets slower as the batch grows, dict lookup is O(1) so it stays flat once the dict is built.
 #
 
 # ===== Step 5: Optional Stretch: Ask an AI How to Speed Up Your Linear Scan, Then Make It Prove It =====
@@ -120,7 +151,7 @@ print(size, linear_time, dict_time)
 # chatbot fact claim.
 
 # Your answer:
-#
+# AI would say sort it and binary search it or build a dict, but binary search is still O(log n) and needs a sorted list, the dict is already O(1) so the real fix is don't linear scan when you search by name a lot, build the lookup once and reuse it.
 #
 
 # ----- Share Out -----

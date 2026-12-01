@@ -25,7 +25,7 @@ from pathlib import Path
 import csv
 from csv import DictReader
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses  import dataclass
 from datetime import date, time, datetime, timedelta
 from typing import List, Dict
 import json

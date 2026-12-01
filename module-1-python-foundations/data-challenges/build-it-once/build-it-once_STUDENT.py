@@ -13,7 +13,7 @@ HOW TO RUN
         ./build-it-once_STUDENT.py
     The first line, #!/usr/bin/env python3 (the "shebang"), is what
     makes ./ work. python3 <file> ignores it as a comment.
-
+a
 THE DATA      data/rec_center_signups.txt
 
 ANSWER EVERYTHING IN THIS FILE
@@ -44,17 +44,16 @@ SUBMIT
 
 # 1. What does one row represent?
 # Your answer:
-# A row represents visually to me a line of data for example a "list, or a set or a tupple".
-#
+#  One row represents a single sign-up record (one member signing up for a class for a number of sessions).
 
 # 2. Which fields hold numbers, and which hold text?
 # Your answer:
-# The first 2 blocks hold text i.e volunteer name and day of the week, while the last block holds the hours.
+# member and class_name hold text, and sessions holds a number.
 #
 
 # 3. What already looks wrong, missing or inconsistent?
 # Your answer:
-# At first the header was off by one indent and was eventually fixed.
+# There are header and comment lines in the file, and text fields can have inconsistent casing or formatting.
 #
 
 ############################################################################
@@ -71,12 +70,13 @@ SUBMIT
 #    only: add that same field, but only on the records whose class is Swim.
 #    Write both in a comment before you run anything.
 
-# I'm predicting 50 for the total sessions across all class.
-# actual number, 45
+# # Predicted Swim-only sessions: <sum>
+
 
 # 2. Write total_sessions(records) so it adds up the sessions column across
 #    every record in records and hands the total back with return, not
 #    print.
+
 # 3. Build swim_only: the records whose class is Swim, and nothing else.
 # 4. Run it, and check both printed numbers against your two predictions.
 #
@@ -116,6 +116,10 @@ for record in signups:
 print("every class:", total_sessions(signups))
 print("swim only:  ", total_sessions(swim_only))
 
+# Day 1 — Step 2 (#1 count predictions):
+# Predicted count (>= 4 sessions): <count>
+# Predicted count (>= 2 sessions): <count>
+
 # ===== Step 2: Count Long Bookings at Two Different Cutoffs With One Function =====
 # The board changed the long-booking cutoff from 4 sessions to 2. Answering
 # both should cost you one extra argument, not a second function.
@@ -136,6 +140,13 @@ print("swim only:  ", total_sessions(swim_only))
 #
 # One of the two functions you just wrote gives you something back. The
 # other only puts something on the screen.
+
+
+
+#  Day 1 — Step 2 (#5 why handed_back is None & #6 parameter vs. arguments):
+# handed_back holds None because show_long_bookings() prints a message and has no return statement.
+# Parameter: minimum in `def count_long_bookings(records, minimum):` (and `def show_long_bookings(records, minimum):`).
+# Arguments: 4 and 2 in `count_long_bookings(signups, 4)` and `count_long_bookings(signups, 2)`.
 
 def count_long_bookings(records, minimum):
     count = 0
@@ -160,7 +171,8 @@ handed_back = show_long_bookings(signups, 4)
 print("what show_long_bookings handed back:", handed_back)
 
 # Your answer:
-# >= 4
+# # Predicted count (>= 4 sessions): <count>
+# Predicted count (>= 2 sessions): <count>
 
 # prints none
 
@@ -180,12 +192,19 @@ print("what show_long_bookings handed back:", handed_back)
 # Be ready to answer "why did you do it that way?"
 
 # Your notes for the share out:
-#
+#  What got easier: Passing different lists or cutoffs into one reusable function instead of duplicating loops.
+# - return vs. print: return hands a value back to the caller, while print only shows text and returns None.
+# - Parameter vs. argument: minimum is the parameter name; 4 and 2 are the argument values passed when calling the function.
 #
 
 ############################################################################
 #  DAY 2
 ############################################################################
+# Day 2 — Step 3 (#1 predictions + why, and call-line trust answer):
+# Predicted first call (sessions_cutoff = 4): <count> (matches >= 4 count)
+# Predicted second call (sessions_cutoff = 2): <count> (matches >= 2 count)
+# Why: Both calls use the exact same line, count_reaching_outside(signups), but the function reads sessions_cutoff from outside instead of taking a parameter.
+# Trust: count_long_bookings(signups, 4), because the cutoff value is visible right on the call line.
 
 # ===== Step 3: Count the Same Bookings Without a Cutoff Parameter, and Compare =====
 # Two functions that answer the same question. The one you wrote on Day 1
@@ -257,6 +276,11 @@ print("parameter cutoff 4 gives", count_long_bookings(signups, 4))
 # traceback, answer below, then put a # in front of the line that raises so
 # the steps after it can run.
 
+## Predicted log_signup outputs:
+# Call 1 (signups[0]): previous: nobody yet current: <signups[0] member>
+# Call 2 (signups[1]): previous: <signups[0] member> current: <signups[1] member>
+# Prediction for log_signup_broken print line: It will NOT work—assigning to last_seen later
+# in the function makes Python treat last_seen as a local variable, raising UnboundLocalError.
 def log_signup(record, previous_member):
     member = record.split(",")[0]
     print("previous:", previous_member, "current:", member)
@@ -323,6 +347,9 @@ last_member = log_signup(signups[1], last_member)
 # functions gets called.
 
 # Three function names. Everything else is yours.
+
+#Day 3 — Step 5 (#4 Gwen's predicted total):
+# Gwen's predicted total sessions (by hand): <sum>
 
 def sessions_in(record):
     return int(record.split(",")[2])
